@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d3328" />
+  <title>¡Tienes un regalo especial! — Feliz Navidad</title>
+  <meta name="description" content="Toca el paquete de regalo para descubrir tu sorpresa de Navidad." />
+
+  <!-- Open Graph (sin mostrar la tarjeta para no arruinar la sorpresa al compartir el link) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎁 ¡Tienes un regalo especial de Navidad!" />
+  <meta property="og:description" content="Haz clic para abrir tu paquete y descubrir la sorpresa." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="🎁 ¡Tienes un regalo especial de Navidad!" />
+  <meta name="twitter:description" content="Haz clic para abrir tu paquete y descubrir la sorpresa." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v=1.1" />
+</head>
+<body>
+  <!-- Fondo ambiental: bokeh cálido y lienzo de nieve / confeti -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Marco sutil dorado tipo tarjeta navideña -->
+  <div class="page-frame" aria-hidden="true"></div>
+
+  <main class="stage" id="stage" data-state="closed">
+    <!-- Encabezado inicial -->
+    <header class="intro-copy" id="intro-copy">
+      <p class="eyebrow">¡Feliz Navidad!</p>
+      <h1 class="headline">Tienes un regalo especial</h1>
+    </header>
+
+    <!-- Escena del paquete de regalo -->
+    <div class="gift-scene" id="gift-scene">
+      <div class="light-burst" aria-hidden="true"></div>
+      <div class="floor-glow" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        class="gift-button"
+        id="gift-button"
+        aria-label="Abrir paquete de regalo de Navidad"
+      >
+        <!-- Chispas orbitales -->
+        <span class="sparkle s1" aria-hidden="true">✦</span>
+        <span class="sparkle s2" aria-hidden="true">✦</span>
+        <span class="sparkle s3" aria-hidden="true">✧</span>
+        <span class="sparkle s4" aria-hidden="true">✦</span>
+
+        <span class="gift-box" aria-hidden="true">
+          <!-- Tapa y moño -->
+          <span class="lid-wrap">
+            <svg class="bow-svg" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8ebc0" />
+                  <stop offset="35%" stop-color="#e1c372" />
+                  <stop offset="70%" stop-color="#c39d48" />
+                  <stop offset="100%" stop-color="#8f6c25" />
+                </linearGradient>
+                <linearGradient id="goldRibbonDark" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b8923f" />
+                  <stop offset="100%" stop-color="#6e5017" />
+                </linearGradient>
+                <linearGradient id="goldRibbonLight" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d4b15d" />
+                  <stop offset="50%" stop-color="#fcf2cf" />
+                  <stop offset="100%" stop-color="#c49e49" />
+                </linearGradient>
+              </defs>
+              <!-- Cintas colgantes traseras -->
+              <path d="M98 86 C76 92 54 102 36 108 L48 92 L28 92 C52 86 76 80 98 78 Z" fill="url(#goldRibbonDark)" opacity="0.92"/>
+              <path d="M122 86 C144 92 166 102 184 108 L172 92 L192 92 C168 86 144 80 122 78 Z" fill="url(#goldRibbonDark)" opacity="0.92"/>
+              <!-- Lazos internos (sombra) -->
+              <path d="M106 78 C78 38 30 34 32 64 C34 86 76 84 106 80 Z" fill="url(#goldRibbonDark)"/>
+              <path d="M114 78 C142 38 190 34 188 64 C186 86 144 84 114 80 Z" fill="url(#goldRibbonDark)"/>
+              <!-- Lazos principales -->
+              <path d="M105 74 C72 16 14 22 22 58 C28 84 74 82 106 77 Z" fill="url(#goldRibbon)" stroke="#faeec6" stroke-width="1" stroke-opacity="0.65"/>
+              <path d="M92 66 C66 36 38 40 42 58 C45 70 72 72 92 69 Z" fill="url(#goldRibbonDark)" opacity="0.55"/>
+              <path d="M115 74 C148 16 206 22 198 58 C192 84 146 82 114 77 Z" fill="url(#goldRibbon)" stroke="#faeec6" stroke-width="1" stroke-opacity="0.65"/>
+              <path d="M128 66 C154 36 182 40 178 58 C175 70 148 72 128 69 Z" fill="url(#goldRibbonDark)" opacity="0.55"/>
+              <!-- Lazos pequeños superiores -->
+              <path d="M108 72 C88 22 64 8 68 38 C70 54 88 66 108 72 Z" fill="url(#goldRibbonLight)" stroke="#a78132" stroke-width="0.6" stroke-opacity="0.6"/>
+              <path d="M112 72 C132 22 156 8 152 38 C150 54 132 66 112 72 Z" fill="url(#goldRibbonLight)" stroke="#a78132" stroke-width="0.6" stroke-opacity="0.6"/>
+              <!-- Nudo central -->
+              <rect x="94" y="58" width="32" height="28" rx="9" fill="url(#goldRibbon)" stroke="#fcf0ca" stroke-width="1.2"/>
+              <path d="M98 65 H122" stroke="#fff7dc" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+
+            <span class="box-lid">
+              <span class="lid-ribbon-v"></span>
+              <span class="lid-shine"></span>
+            </span>
+
+            <!-- Etiqueta "Para ti" -->
+            <span class="gift-tag">
+              <span class="tag-string"></span>
+              <span class="tag-card">
+                <span class="tag-hole"></span>
+                <span class="tag-text">Para ti</span>
+              </span>
+            </span>
+          </span>
+
+          <!-- Cuerpo de la caja -->
+          <span class="box-body">
+            <span class="box-inside-glow"></span>
+            <span class="lid-shadow"></span>
+            <span class="body-ribbon-v"></span>
+            <span class="body-ribbon-h"></span>
+            <span class="body-shine"></span>
+          </span>
+        </span>
+      </button>
+
+      <!-- Pista de interacción -->
+      <p class="tap-hint" id="tap-hint">
+        <span class="hint-dot"></span>
+        <span>Toca el regalo para abrirlo</span>
+      </p>
+    </div>
+
+    <!-- Tarjeta revelada -->
+    <section class="card-reveal" id="card-reveal" aria-hidden="true">
+      <div class="card-tilt" id="card-tilt">
+        <div class="card-frame">
+          <img
+            src="assets/tarjeta-regalo.jpg?v=1.0"
+            alt="¡Feliz Navidad! Tarjeta de regalo: Vale por un fin de semana donde tú elijas. No incluye pasajes."
+            width="864"
+            height="1152"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="card-sheen" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" class="action-btn action-secondary" id="replay-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Volver a abrir</span>
+        </button>
+
+        <a
+          class="action-btn action-primary"
+          href="assets/tarjeta-regalo.jpg?v=1.0"
+          download="tarjeta-regalo-navidad.jpg"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Descargar tarjeta</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js?v=1.0" defer></script>
+</body>
+</html>
